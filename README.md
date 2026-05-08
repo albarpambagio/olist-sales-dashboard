@@ -49,24 +49,41 @@ This dashboard supports two key stakeholder groups:
 
 The data is modeled in a star schema, optimized for sales analysis:
 
-```
-                 ┌─────────────────┐
-                 │  dim_date       │
-                 │  date_key PK    │
-                 │  year, quarter  │
-                 │  month, week    │
-                 └────────┬────────┘
-                          │
-┌──────────────┐    ┌────────▼────────┐    ┌──────────────┐
-│ dim_customer │    │  fact_orders    │    │ dim_product  │
-│ customer_id  ◄────┤  order_id PK   ├────► product_id   │
-│ state, region│    │  customer_id FK │    │ category_en  │
-└──────────────┘    │  product_id FK  │    │ weight_g     │
-                     │  date_key FK    │    └──────────────┘
-                     │  revenue        │
-                     │  review_score   │
-                     │  is_repeat_cust │
-                     └─────────────────┘
+```mermaid
+erDiagram
+    dim_date ||--o{ fact_orders : "date_key FK"
+    dim_customer ||--o{ fact_orders : "customer_id FK"
+    dim_product ||--o{ fact_orders : "product_id FK"
+
+    dim_date {
+        int date_key PK
+        int year
+        int quarter
+        int month
+        int week
+    }
+
+    dim_customer {
+        string customer_id PK
+        string customer_unique_id
+        string customer_state
+    }
+
+    dim_product {
+        string product_id PK
+        string category_en
+        float weight_g
+    }
+
+    fact_orders {
+        string order_id PK
+        string customer_id FK
+        string product_id FK
+        int date_key FK
+        float revenue
+        float review_score
+        bool is_repeat_customer
+    }
 ```
 
 ### Tables for Sales Analysis
@@ -80,18 +97,19 @@ The data is modeled in a star schema, optimized for sales analysis:
 
 ### Data Pipeline
 
-```
-CSV Files → load_data_v2.py → Raw Tables
-                       ↓
-            phase2_cleaning_eda.py → Cleaned Data + Issues Log
-                       ↓
-            phase3_starschema.py → Star Schema Views
-                       ↓
-            phase4_kpis.py → KPI Views (revenue, customer metrics, sales mix)
-                       ↓
-            phase6_advanced.py → RFM Segmentation + Cohort Analysis
-                       ↓
-            Power BI → Sales Dashboard (3 pages)
+```mermaid
+flowchart LR
+    A[CSV Files] --> B[load_data_v2.py]
+    B --> C[Raw Tables]
+    C --> D[phase2_cleaning_eda.py]
+    D --> E[Cleaned Data + Issues Log]
+    E --> F[phase3_starschema.py]
+    F --> G[Star Schema Views]
+    G --> H[phase4_kpis.py]
+    H --> I[KPI Views]
+    I --> J[phase6_advanced.py]
+    J --> K[RFM + Cohort Analysis]
+    K --> L[Power BI Dashboard]
 ```
 
 ### Data Quality & Cleaning

@@ -1,6 +1,6 @@
-# Interview Talking Points - Olist Sales Dashboard#
+# Interview Talking Points - Olist Sales Dashboard
 
-## Table of Contents#
+## Table of Contents
 1. [Project Walkthrough](#project-walkthrough)
 2. [Technical Decisions](#technical-decisions)
 3. [Data Challenges](#data-challenges)
@@ -13,7 +13,7 @@
 
 ---
 
-## Project Walkthrough#
+## Project Walkthrough
 
 **Question: "Walk me through this project"**
 
@@ -34,9 +34,9 @@
 
 ---
 
-## Technical Decisions#
+## Technical Decisions
 
-### "Why did you use a star schema?"#
+### "Why did you use a star schema?"
 
 **Key Points:**
 - **Optimized for analytics**: Star schema separates facts (revenue, freight) from dimensions (time, product, customer)
@@ -47,7 +47,7 @@
 
 **Follow-up:** "In production, I'd consider slowly-changing dimensions (SCD) for tracking historical changes, but for this analysis, Type 1 (overwrite) was sufficient."
 
-### "Why PostgreSQL over BigQuery/MySQL?"#
+### "Why PostgreSQL over BigQuery/MySQL?"
 
 **Answer:**
 - **Local control**: Can run offline, full control over database
@@ -56,7 +56,7 @@
 - **Power BI connectivity**: Native PostgreSQL connector works seamlessly
 - **Real-world relevance**: PostgreSQL is widely used in production environments
 
-### "Why Python for data loading?"#
+### "Why Python for data loading?"
 
 **Answer:**
 - **Error handling**: Python's try/except better for debugging data loading issues
@@ -66,9 +66,9 @@
 
 ---
 
-## Data Challenges#
+## Data Challenges
 
-### "What was the hardest data challenge?"#
+### "What was the hardest data challenge?"
 
 **Challenge 1: Portuguese Category Names**
 > "Product categories were in Portuguese. I had to JOIN to a translation table, but some categories were missing translations. I used COALESCE to default to 'unknown' and documented this in my data quality log."
@@ -81,9 +81,9 @@
 
 ---
 
-## Key Insights#
+## Key Insights
 
-### "What did you find? (Memorize These Numbers)"#
+### "What did you find? (Memorize These Numbers)"
 
 | Insight | Value | Business Meaning |
 |---------|-------|------------------|
@@ -95,7 +95,7 @@
 | Highest AOV State | PB: $266.61 | Premium market opportunity |
 | Best Review Category | books_general_interest: 4.45 | Customer satisfaction leader |
 
-### "Tell me something surprising you found"#
+### "Tell me something surprising you found"
 
 > "The most surprising finding was the 3% repeat customer rate. With 96,478 total customers but only 2,801 repeat buyers, this suggests Olist is great at acquisition but struggling with retention. If they could increase repeat rate to 10%, that's thousands of additional orders without spending on acquisition."
 
@@ -103,9 +103,9 @@
 
 ---
 
-## Business Recommendations#
+## Business Recommendations
 
-### "What recommendations did you make?"#
+### "What recommendations did you make?"
 
 1. **Customer Retention Program** (High Impact)
    - Target: "At Risk" segment (23,272 customers, 24.1% of base)
@@ -122,7 +122,7 @@
    - Action: Targeted marketing, seller recruitment in these states
    - Expected Impact: If PB grows to 1,000 orders: +$129,000 revenue
 
-### "How would you prioritize these recommendations?"#
+### "How would you prioritize these recommendations?"
 
 > "I'd start with customer retention because:
 > 1. It's cheaper to retain than acquire (5× cheaper according to Bain)
@@ -133,9 +133,9 @@
 
 ---
 
-## What I'd Do Differently#
+## What I'd Do Differently
 
-### "What would you do differently if you could redo this?"#
+### "What would you do differently if you could redo this?"
 
 **1. Add Forecasting**
 > "With 2 years of monthly data, I could build a time series forecast (ARIMA or Prophet) to predict next quarter's revenue. This would add 'future-looking' value to the dashboard."
@@ -151,9 +151,9 @@
 
 ---
 
-## Business Impact#
+## Business Impact
 
-### "What do these recommendations mean for the business?"#
+### "What do these recommendations mean for the business?"
 
 **Customer Retention (3% → 8%)**
 - Current: 2,801 repeat customers
@@ -171,9 +171,9 @@
 
 ---
 
-## Technical Deep-Dives#
+## Technical Deep-Dives
 
-### "Explain your RFM segmentation logic"#
+### "Explain your RFM segmentation logic"
 
 > "RFM stands for Recency, Frequency, Monetary value — a customer segmentation technique:
 > 
@@ -189,7 +189,7 @@
 > 
 > This creates actionable segments — you don't market to 'Lost' the same way as 'Champions'."
 
-### "How did you calculate Sales Mix?"#
+### "How did you calculate Sales Mix?"
 
 > "Sales Mix shows the distribution of revenue across product categories over time:
 > 
@@ -200,15 +200,15 @@
 
 ---
 
-## Behavioral Questions#
+## Behavioral Questions
 
-### "Tell me about a time you had to explain technical findings to non-technical stakeholders"#
+### "Tell me about a time you had to explain technical findings to non-technical stakeholders"
 
 > "For this project, I structured the README as a stakeholder report, not a technical document. Instead of saying 'I used NTILE window functions for RFM scoring', I say 'I identified 5 customer segments, with Champions (15.9%) being our most valuable and At-Risk (24.1%) needing re-engagement.'
 > 
 > I also included 'Business Narrative' for each dashboard page — one-sentence summaries of 'so what?' for each visualization. This forces me to translate charts into decisions."
 
-### "How do you ensure data quality?"#
+### "How do you ensure data quality?"
 
 > "I built a data quality checklist using the CLEAN framework:
 > 1. **Conceptualize**: Understand grain (1 row = 1 order item), key metrics, dimensions
@@ -217,7 +217,7 @@
 > 4. **Augment**: Add calculated fields (is_late, is_repeat_customer)
 > 5. **Note**: Log everything in `logs/phase2_cleaning_eda.log.md`"
 
-### "How do you prioritize which features to build?"#
+### "How do you prioritize which features to build?"
 
 > "I use the 80/20 rule: 20% of features deliver 80% of value. For this dashboard:
 > - **Must-have**: Revenue KPI, Customer RFM, Sales Mix (answers core business questions)
@@ -228,7 +228,7 @@
 
 ---
 
-## Quick Reference Card#
+## Quick Reference Card
 
 **Memorize These 5 Things:**
 
