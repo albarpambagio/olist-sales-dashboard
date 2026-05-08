@@ -379,20 +379,6 @@ python sql/phase6_advanced.py
 
 ---
 
-## Interview Reference
-
-### One-Sentence Project Summary
-> "I built a sales dashboard for Olist using PostgreSQL and Power BI, finding that only 3% of customers return — representing $645k+ annual retention opportunity."
-
-### 5 Numbers to Memorize
-1. **Revenue**: $13.17M across 95,832 orders
-2. **Problem**: Only 3% repeat customers, At-Risk segment = 24.1%
-3. **Solution**: Retention campaigns, cross-sell high-satisfaction categories
-4. **Tech Stack**: PostgreSQL → Python ETL → Power BI (Star Schema)
-5. **Differentiator**: RFM segmentation + Cohort analysis + Sales Mix view
-
----
-
 ## Project Files
 
 ```
